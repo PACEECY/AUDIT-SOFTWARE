@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DCI Social Media Audit Prototype</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 30px;
+    }
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    textarea {
+        width: 100%;
+        height: 130px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+    button {
+        background: black;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    .result {
+        margin-top: 20px;
+        padding: 15px;
+        background: #fafafa;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>DCI Social Media Audit Tool</h2>
+    <p>Enter any text below and the system will scan for harmful content.</p>
+
+    <textarea id="inputText" placeholder="Type or paste content here..."></textarea>
+    <button onclick="scanText()">Scan</button>
+
+    <div id="output" class="result"></div>
+</div>
+
+<script>
+function scanText() {
+    const text = document.getElementById("inputText").value.toLowerCase();
+    const output = document.getElementById("output");
+
+    const hateSpeech = ["tribe", "ethnicity", "stupid", "idiot", "dog", "fool"];
+    const violence = ["kill", "attack", "burn", "fight", "shoot"];
+    const bullying = ["harass", "bully", "abuse", "embarrass"];
+    const fraud = ["mpesa", "send money", "loan", "crypto", "investment", "scam"];
+
+    let results = [];
+
+    if (contains(text, hateSpeech)) results.push("⚠ Hate Speech Detected");
+    if (contains(text, violence)) results.push("⚠ Violence / Incitement Detected");
+    if (contains(text, bullying)) results.push("⚠ Cyber Bullying Detected");
+    if (contains(text, fraud)) results.push("⚠ Possible Fraud / Scam Content Detected");
+
+    if (results.length === 0) {
+        output.innerHTML = "<strong>No harmful content detected.</strong>";
+    } else {
+        output.innerHTML = results.join("<br>");
+    }
+}
+
+function contains(text, wordList) {
+    return wordList.some(word => text.includes(word));
+}
+</script>
+
+</body>
+</html>
